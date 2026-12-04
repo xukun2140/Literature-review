@@ -1,0 +1,11 @@
+josef-albers | taught_at | black-mountain-college | S1:L645
+anni-albers | taught_at | black-mountain-college | S1:L645
+anni-albers | studied_at | bauhaus | S1:L645
+anni-albers | trained_by | gunta-stolzl | S1:L645
+laszlo-moholy-nagy | directed | new-bauhaus-chicago | S1:L633
+new-bauhaus-chicago | evolved_from | bauhaus | S1:L639
+new-bauhaus-chicago | located_in | chicago | S1:L633
+alfred-h-barr | directed | moma | S1:L147
+moma-international-style-1932 | organized_by | moma | S1:L147
+moma-international-style-1932 | organized_by | philip-johnson | S1:L147
+moma-bauhaus-1938 | organized_by | moma | S1:L154

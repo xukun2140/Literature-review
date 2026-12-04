@@ -11,3 +11,6 @@ __pycache__/
 # 编辑器
 .idea/
 .vscode/
+
+# Node 依赖
+node_modules/

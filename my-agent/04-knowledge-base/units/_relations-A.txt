@@ -1,0 +1,45 @@
+# Agent A 关系清单
+# 格式：subject-slug | predicate | object-slug | S序号:L行号
+# S序号 指 subject 卡 frontmatter sources 列表中的序号；S1/S2 对应卡片内 sources 顺序。
+# 谓词见 _build-spec.md §3；跨 agent 的边 object 用对方 slug（不建对方卡）。
+
+walter-gropius | trained_by | peter-behrens | S1:L23
+walter-gropius | directed | bauhaus | S1:L23
+walter-gropius | member_of | deutscher-werkbund | S1:L23
+walter-gropius | member_of | arbeitsrat-fur-kunst | S1:L23
+hannes-meyer | successor_of | walter-gropius | S1:L273
+hannes-meyer | directed | bauhaus | S1:L273
+mies-van-der-rohe | successor_of | hannes-meyer | S1:L283
+mies-van-der-rohe | directed | bauhaus | S1:L283
+mies-van-der-rohe | member_of | deutscher-werkbund | S2:L144
+johannes-itten | taught_at | bauhaus | S1:L119
+laszlo-moholy-nagy | taught_at | bauhaus | S1:L139
+laszlo-moholy-nagy | directed | new-bauhaus-chicago | S2:L633
+josef-albers | studied_at | bauhaus | S1:L229
+josef-albers | taught_at | bauhaus | S1:L229
+josef-albers | taught_at | black-mountain-college | S2:L645
+marcel-breuer | studied_at | bauhaus | S1:L150
+marcel-breuer | taught_at | bauhaus | S1:L229
+marcel-breuer | creator_of | wassily-chair | S1:L239
+herbert-bayer | studied_at | bauhaus | S1:L164
+herbert-bayer | taught_at | bauhaus | S1:L229
+wassily-kandinsky | taught_at | bauhaus | S1:L131
+paul-klee | taught_at | bauhaus | S1:L131
+lyonel-feininger | taught_at | bauhaus | S1:L111
+oskar-schlemmer | taught_at | bauhaus | S1:L131
+marianne-brandt | studied_at | bauhaus | S1:L139
+wilhelm-wagenfeld | studied_at | bauhaus | S1:L180
+wilhelm-wagenfeld | creator_of | mt8-lamp | S1:L141
+gunta-stolzl | studied_at | bauhaus | S1:L229
+gunta-stolzl | taught_at | bauhaus | S1:L229
+jan-tschichold | proposed | die-neue-typographie-concept | S1:L418
+jan-tschichold | author_of | die-neue-typographie-book | S1:L424
+hermann-muthesius | member_of | deutscher-werkbund | S1:L126
+henry-van-de-velde | member_of | deutscher-werkbund | S1:L144
+peter-behrens | member_of | deutscher-werkbund | S1:L144
+peter-behrens | member_of | aeg | S1:L150
+bruno-taut | founder_of | arbeitsrat-fur-kunst | S1:L25
+bruno-taut | member_of | deutscher-werkbund | S1:L25
+bauhaus | located_in | weimar | S1:L109
+bauhaus | located_in | dessau | S1:L168
+bauhaus | located_in | berlin | S1:L285

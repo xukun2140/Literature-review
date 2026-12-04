@@ -1,0 +1,584 @@
+{
+  "total_kus": 87,
+  "total_relations": 71,
+  "type_count": {
+    "building": 3,
+    "concept": 8,
+    "culture": 3,
+    "event": 7,
+    "institution": 11,
+    "person": 31,
+    "place": 5,
+    "publication": 6,
+    "term": 8,
+    "work": 5
+  },
+  "predicate_count": {
+    "trained_by": 2,
+    "directed": 6,
+    "member_of": 9,
+    "successor_of": 2,
+    "taught_at": 14,
+    "studied_at": 7,
+    "creator_of": 7,
+    "proposed": 4,
+    "author_of": 4,
+    "founder_of": 1,
+    "located_in": 6,
+    "elaborated": 1,
+    "organized_by": 5,
+    "parallel_to": 1,
+    "evolved_from": 1,
+    "influenced": 1
+  },
+  "chapter_count": {
+    "ch21": 61,
+    "ch20": 11,
+    "ch22": 3,
+    "ch26": 1,
+    "ch28": 15,
+    "ch17": 7,
+    "ch23": 1
+  },
+  "nodes": [
+    {
+      "slug": "barcelona-pavilion",
+      "title": "巴塞罗那德国馆",
+      "name_en": "Barcelona Pavilion",
+      "type": "building"
+    },
+    {
+      "slug": "bauhaus-dessau-building",
+      "title": "德绍包豪斯校舍",
+      "name_en": "Bauhaus Dessau Building",
+      "type": "building"
+    },
+    {
+      "slug": "haus-am-horn",
+      "title": "霍恩街住宅（Haus am Horn）",
+      "name_en": "Haus am Horn",
+      "type": "building"
+    },
+    {
+      "slug": "art-and-technology-unity",
+      "title": "艺术与技术的结合",
+      "name_en": "Unity of Art and Technology",
+      "type": "concept"
+    },
+    {
+      "slug": "die-neue-typographie-concept",
+      "title": "新版式（The New Typography）",
+      "name_en": "The New Typography",
+      "type": "concept"
+    },
+    {
+      "slug": "functionalism",
+      "title": "功能主义（Functionalism）",
+      "name_en": "Functionalism",
+      "type": "concept"
+    },
+    {
+      "slug": "neue-sachlichkeit",
+      "title": "新写实主义（Neue Sachlichkeit）",
+      "name_en": "Neue Sachlichkeit",
+      "type": "concept"
+    },
+    {
+      "slug": "production-art",
+      "title": "生产艺术（Production Art）",
+      "name_en": "Production Art",
+      "type": "concept"
+    },
+    {
+      "slug": "purism",
+      "title": "纯粹主义（Purism）",
+      "name_en": "Purism",
+      "type": "concept"
+    },
+    {
+      "slug": "socialist-cathedral",
+      "title": "社会主义大教堂（包豪斯宣言理想）",
+      "name_en": "Socialist Cathedral",
+      "type": "concept"
+    },
+    {
+      "slug": "standardization-debate",
+      "title": "标准化之争",
+      "name_en": "Standardization Debate",
+      "type": "concept"
+    },
+    {
+      "slug": "constructivism",
+      "title": "构成主义（Constructivism）",
+      "name_en": "Constructivism",
+      "type": "culture"
+    },
+    {
+      "slug": "scandinavian-modern",
+      "title": "斯堪的纳维亚现代（Scandinavian Modern）",
+      "name_en": "Scandinavian Modern",
+      "type": "culture"
+    },
+    {
+      "slug": "suprematism",
+      "title": "至上主义（Suprematism）",
+      "name_en": "Suprematism",
+      "type": "culture"
+    },
+    {
+      "slug": "bauhaus-closure",
+      "title": "包豪斯关闭（1933）",
+      "name_en": "Closure of the Bauhaus (1933)",
+      "type": "event"
+    },
+    {
+      "slug": "bauhaus-exhibition-1923",
+      "title": "1923年包豪斯展",
+      "name_en": "Bauhaus Exhibition of 1923",
+      "type": "event"
+    },
+    {
+      "slug": "bauhaus-founding",
+      "title": "包豪斯成立（1919）",
+      "name_en": "Founding of the Bauhaus (1919)",
+      "type": "event"
+    },
+    {
+      "slug": "bauhaus-move-to-dessau",
+      "title": "包豪斯迁德绍（1925）",
+      "name_en": "Move of the Bauhaus to Dessau (1925)",
+      "type": "event"
+    },
+    {
+      "slug": "moma-bauhaus-1938",
+      "title": "1938年MoMA包豪斯展（MoMA Bauhaus Exhibition, 1938）",
+      "name_en": "MoMA Bauhaus Exhibition, 1938",
+      "type": "event"
+    },
+    {
+      "slug": "moma-international-style-1932",
+      "title": "1932年MoMA国际风格展（MoMA International Style Exhibition, 1932）",
+      "name_en": "MoMA International Style Exhibition, 1932",
+      "type": "event"
+    },
+    {
+      "slug": "weissenhof-exhibition",
+      "title": "魏森霍夫国际建筑展（1927）",
+      "name_en": "Weissenhof Housing Exhibition (1927)",
+      "type": "event"
+    },
+    {
+      "slug": "aeg",
+      "title": "德国通用电气公司（AEG）",
+      "name_en": "AEG",
+      "type": "institution"
+    },
+    {
+      "slug": "arbeitsrat-fur-kunst",
+      "title": "艺术委员会（Arbeitsrat für Kunst）",
+      "name_en": "Arbeitsrat für Kunst",
+      "type": "institution"
+    },
+    {
+      "slug": "bauhaus",
+      "title": "包豪斯（Bauhaus）",
+      "name_en": "Bauhaus",
+      "type": "institution"
+    },
+    {
+      "slug": "black-mountain-college",
+      "title": "黑山学院（Black Mountain College）",
+      "name_en": "Black Mountain College",
+      "type": "institution"
+    },
+    {
+      "slug": "cranbrook-academy",
+      "title": "克兰布鲁克学院（Cranbrook Academy of Art）",
+      "name_en": "Cranbrook Academy of Art",
+      "type": "institution"
+    },
+    {
+      "slug": "deutscher-werkbund",
+      "title": "德意志制造联盟（Deutscher Werkbund）",
+      "name_en": "Deutscher Werkbund",
+      "type": "institution"
+    },
+    {
+      "slug": "isokon",
+      "title": "伊索康（Isokon）",
+      "name_en": "Isokon",
+      "type": "institution"
+    },
+    {
+      "slug": "moma",
+      "title": "现代艺术博物馆（MoMA）",
+      "name_en": "MoMA",
+      "type": "institution"
+    },
+    {
+      "slug": "new-bauhaus-chicago",
+      "title": "新包豪斯／芝加哥设计学校（New Bauhaus / Institute of Design）",
+      "name_en": "New Bauhaus / Institute of Design",
+      "type": "institution"
+    },
+    {
+      "slug": "novembergruppe",
+      "title": "十一月学社（Novembergruppe）",
+      "name_en": "Novembergruppe",
+      "type": "institution"
+    },
+    {
+      "slug": "vkhutemas",
+      "title": "莫斯科高等艺术暨技术学院（Vkhutemas）",
+      "name_en": "Vkhutemas",
+      "type": "institution"
+    },
+    {
+      "slug": "alexander-rodchenko",
+      "title": "亚历山大·罗德琴科（Alexander Rodchenko）",
+      "name_en": "Alexander Rodchenko",
+      "type": "person"
+    },
+    {
+      "slug": "alfred-h-barr",
+      "title": "小阿尔弗雷德·H·巴尔（Alfred H. Barr Jr.）",
+      "name_en": "Alfred H. Barr Jr.",
+      "type": "person"
+    },
+    {
+      "slug": "anni-albers",
+      "title": "安妮·阿尔伯斯（Anni Albers）",
+      "name_en": "Anni Albers",
+      "type": "person"
+    },
+    {
+      "slug": "bruno-taut",
+      "title": "布鲁诺·陶特（Bruno Taut）",
+      "name_en": "Bruno Taut",
+      "type": "person"
+    },
+    {
+      "slug": "el-lissitzky",
+      "title": "埃尔·利西茨基（El Lissitzky）",
+      "name_en": "El Lissitzky",
+      "type": "person"
+    },
+    {
+      "slug": "gunta-stolzl",
+      "title": "根塔·斯托尔策（Gunta Stötzl）",
+      "name_en": "Gunta Stötzl",
+      "type": "person"
+    },
+    {
+      "slug": "hannes-meyer",
+      "title": "汉内斯·迈耶（Hannes Meyer）",
+      "name_en": "Hannes Meyer",
+      "type": "person"
+    },
+    {
+      "slug": "henry-van-de-velde",
+      "title": "亨利·凡·德·维尔德（Henry van de Velde）",
+      "name_en": "Henry van de Velde",
+      "type": "person"
+    },
+    {
+      "slug": "herbert-bayer",
+      "title": "赫伯特·拜尔（Herbert Bayer）",
+      "name_en": "Herbert Bayer",
+      "type": "person"
+    },
+    {
+      "slug": "hermann-muthesius",
+      "title": "赫尔曼·穆特休斯（Hermann Muthesius）",
+      "name_en": "Hermann Muthesius",
+      "type": "person"
+    },
+    {
+      "slug": "jan-tschichold",
+      "title": "扬·奇肖尔德（Jan Tschichold）",
+      "name_en": "Jan Tschichold",
+      "type": "person"
+    },
+    {
+      "slug": "johannes-itten",
+      "title": "约翰内斯·伊顿（Johannes Itten）",
+      "name_en": "Johannes Itten",
+      "type": "person"
+    },
+    {
+      "slug": "josef-albers",
+      "title": "约瑟夫·阿尔伯斯（Josef Albers）",
+      "name_en": "Josef Albers",
+      "type": "person"
+    },
+    {
+      "slug": "kazimir-malevich",
+      "title": "卡西米尔·马列维奇（Kazimir Malevich）",
+      "name_en": "Kazimir Malevich",
+      "type": "person"
+    },
+    {
+      "slug": "laszlo-moholy-nagy",
+      "title": "拉兹洛·莫霍利-纳吉（László Moholy-Nagy）",
+      "name_en": "László Moholy-Nagy",
+      "type": "person"
+    },
+    {
+      "slug": "le-corbusier",
+      "title": "勒·柯布西耶（Le Corbusier）",
+      "name_en": "Le Corbusier",
+      "type": "person"
+    },
+    {
+      "slug": "lucia-moholy",
+      "title": "露西娅·莫霍利（Lucia Moholy）",
+      "name_en": "Lucia Moholy",
+      "type": "person"
+    },
+    {
+      "slug": "lyonel-feininger",
+      "title": "里奥奈尔·费宁格（Lyonel Feininger）",
+      "name_en": "Lyonel Feininger",
+      "type": "person"
+    },
+    {
+      "slug": "marcel-breuer",
+      "title": "马塞尔·布劳耶（Marcel Breuer）",
+      "name_en": "Marcel Breuer",
+      "type": "person"
+    },
+    {
+      "slug": "marianne-brandt",
+      "title": "玛丽安·布兰德（Marianne Brandt）",
+      "name_en": "Marianne Brandt",
+      "type": "person"
+    },
+    {
+      "slug": "mies-van-der-rohe",
+      "title": "米斯·凡·德·罗（Mies van der Rohe）",
+      "name_en": "Mies van der Rohe",
+      "type": "person"
+    },
+    {
+      "slug": "oskar-schlemmer",
+      "title": "奥斯卡·施莱默（Oskar Schlemmer）",
+      "name_en": "Oskar Schlemmer",
+      "type": "person"
+    },
+    {
+      "slug": "paul-klee",
+      "title": "保罗·克利（Paul Klee）",
+      "name_en": "Paul Klee",
+      "type": "person"
+    },
+    {
+      "slug": "peter-behrens",
+      "title": "彼得·贝伦斯（Peter Behrens）",
+      "name_en": "Peter Behrens",
+      "type": "person"
+    },
+    {
+      "slug": "philip-johnson",
+      "title": "菲利普·约翰逊（Philip Johnson）",
+      "name_en": "Philip Johnson",
+      "type": "person"
+    },
+    {
+      "slug": "theo-van-doesburg",
+      "title": "西奥·凡·杜斯堡（Theo van Doesburg）",
+      "name_en": "Theo van Doesburg",
+      "type": "person"
+    },
+    {
+      "slug": "varvara-stepanova",
+      "title": "瓦尔瓦拉·斯捷潘诺娃（Varvara Stepanova）",
+      "name_en": "Varvara Stepanova",
+      "type": "person"
+    },
+    {
+      "slug": "vladimir-tatlin",
+      "title": "弗拉基米尔·塔特林（Vladimir Tatlin）",
+      "name_en": "Vladimir Tatlin",
+      "type": "person"
+    },
+    {
+      "slug": "walter-gropius",
+      "title": "沃尔特·格罗皮乌斯（Walter Gropius）",
+      "name_en": "Walter Gropius",
+      "type": "person"
+    },
+    {
+      "slug": "wassily-kandinsky",
+      "title": "瓦西里·康定斯基（Wassily Kandinsky）",
+      "name_en": "Wassily Kandinsky",
+      "type": "person"
+    },
+    {
+      "slug": "wilhelm-wagenfeld",
+      "title": "威廉·瓦根费尔德（Wilhelm Wagenfeld）",
+      "name_en": "Wilhelm Wagenfeld",
+      "type": "person"
+    },
+    {
+      "slug": "berlin",
+      "title": "柏林（Berlin）",
+      "name_en": "Berlin",
+      "type": "place"
+    },
+    {
+      "slug": "chicago",
+      "title": "芝加哥（Chicago）",
+      "name_en": "Chicago",
+      "type": "place"
+    },
+    {
+      "slug": "dessau",
+      "title": "德绍（Dessau）",
+      "name_en": "Dessau",
+      "type": "place"
+    },
+    {
+      "slug": "moscow",
+      "title": "莫斯科（Moscow）",
+      "name_en": "Moscow",
+      "type": "place"
+    },
+    {
+      "slug": "weimar",
+      "title": "魏玛（Weimar）",
+      "name_en": "Weimar",
+      "type": "place"
+    },
+    {
+      "slug": "bauhaus-manifesto",
+      "title": "包豪斯宣言（Bauhaus Manifesto）",
+      "name_en": "Bauhaus Manifesto",
+      "type": "publication"
+    },
+    {
+      "slug": "bauhausbucher",
+      "title": "包豪斯丛书（Bauhausbücher）",
+      "name_en": "Bauhausbücher",
+      "type": "publication"
+    },
+    {
+      "slug": "de-stijl-journal",
+      "title": "《风格》（De Stijl）",
+      "name_en": "De Stijl",
+      "type": "publication"
+    },
+    {
+      "slug": "die-neue-typographie-book",
+      "title": "《新版式》（Die Neue Typographie）",
+      "name_en": "Die Neue Typographie",
+      "type": "publication"
+    },
+    {
+      "slug": "gebrauchsgraphik",
+      "title": "《国际广告艺术》（Gebrauchsgraphik）",
+      "name_en": "Gebrauchsgraphik",
+      "type": "publication"
+    },
+    {
+      "slug": "lesprit-nouveau",
+      "title": "《新精神》（L'Esprit Nouveau）",
+      "name_en": "L'Esprit Nouveau",
+      "type": "publication"
+    },
+    {
+      "slug": "cantilever-chair",
+      "title": "悬臂椅",
+      "name_en": "Cantilever Chair",
+      "type": "term"
+    },
+    {
+      "slug": "din",
+      "title": "德国工业标准（DIN）",
+      "name_en": "DIN",
+      "type": "term"
+    },
+    {
+      "slug": "fraktur",
+      "title": "德国黑体字母（Fraktur）",
+      "name_en": "Fraktur",
+      "type": "term"
+    },
+    {
+      "slug": "montage",
+      "title": "蒙太奇",
+      "name_en": "Montage",
+      "type": "term"
+    },
+    {
+      "slug": "rationalization",
+      "title": "合理化",
+      "name_en": "Rationalization",
+      "type": "term"
+    },
+    {
+      "slug": "sans-serif",
+      "title": "无衬线字体",
+      "name_en": "Sans-serif",
+      "type": "term"
+    },
+    {
+      "slug": "standardization",
+      "title": "标准化",
+      "name_en": "Standardization",
+      "type": "term"
+    },
+    {
+      "slug": "vorkurs",
+      "title": "基础课程（Vorkurs）",
+      "name_en": "Vorkurs",
+      "type": "term"
+    },
+    {
+      "slug": "barcelona-chair",
+      "title": "巴塞罗那椅（Barcelona Chair）",
+      "name_en": "Barcelona Chair",
+      "type": "work"
+    },
+    {
+      "slug": "black-square",
+      "title": "黑方块（Black Square）",
+      "name_en": "Black Square",
+      "type": "work"
+    },
+    {
+      "slug": "mt8-lamp",
+      "title": "MT8台灯（Wagenfeld Lamp）",
+      "name_en": "Wagenfeld Lamp",
+      "type": "work"
+    },
+    {
+      "slug": "third-international-monument",
+      "title": "第三国际纪念塔（Tatlin's Tower）",
+      "name_en": "Monument to the Third International (Tatlin's Tower)",
+      "type": "work"
+    },
+    {
+      "slug": "wassily-chair",
+      "title": "瓦西里椅（Wassily Chair）",
+      "name_en": "Wassily Chair",
+      "type": "work"
+    }
+  ],
+  "images": {
+    "r1": {
+      "bytes": 842083,
+      "w": 3040,
+      "h": 2650
+    },
+    "r2": {
+      "bytes": 265376,
+      "w": 1803,
+      "h": 1303
+    },
+    "r3": {
+      "bytes": 215652,
+      "w": 2507,
+      "h": 1658
+    }
+  }
+}

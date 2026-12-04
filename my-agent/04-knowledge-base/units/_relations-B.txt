@@ -1,0 +1,19 @@
+# Agent B 关系清单
+# 格式：subject-slug | predicate | object-slug | S序号:L行号
+# S序号 指 subject 卡 frontmatter sources 列表中的序号；S1/S2 对应卡片内 sources 顺序。
+# 谓词见 _build-spec.md §3；跨 agent 的边 object 用对方 slug（不建对方卡）。
+
+walter-gropius | elaborated | art-and-technology-unity | S1:L158
+walter-gropius | proposed | socialist-cathedral | S1:L111
+jan-tschichold | proposed | die-neue-typographie-concept | S1:L418
+jan-tschichold | author_of | die-neue-typographie-book | S1:L424
+marcel-breuer | creator_of | wassily-chair | S1:L239
+wilhelm-wagenfeld | creator_of | mt8-lamp | S1:L141
+mies-van-der-rohe | creator_of | barcelona-chair | S1:L349
+mies-van-der-rohe | creator_of | barcelona-pavilion | S1:L349
+walter-gropius | creator_of | bauhaus-dessau-building | S1:L235
+walter-gropius | author_of | bauhaus-manifesto | S1:L23
+laszlo-moholy-nagy | author_of | bauhausbucher | S1:L267
+bauhaus-dessau-building | located_in | dessau | S1:L235
+bauhaus-exhibition-1923 | organized_by | walter-gropius | S1:L158
+weissenhof-exhibition | organized_by | mies-van-der-rohe | S1:L330

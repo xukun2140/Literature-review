@@ -1,0 +1,11 @@
+# Agent E 关系清单
+# 格式：subject-slug | predicate | object-slug | S序号:L行号
+# S序号指「证据所在卡」frontmatter sources 的第 N 条（本 agent 各卡均仅一条来源）。
+# 跨 agent 边（subject 为 Agent A 人物）的证据行号取自本 agent 所读章节：
+#   walter-gropius / marcel-breuer → ch23（isokon 卡来源）
+#   hermann-muthesius → ch26（scandinavian-modern 卡来源）
+le-corbusier | proposed | purism | S1:L69
+le-corbusier | author_of | lesprit-nouveau | S1:L69
+walter-gropius | directed | isokon | S1:L101
+marcel-breuer | member_of | isokon | S1:L101
+hermann-muthesius | influenced | scandinavian-modern | S1:L13
