@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>包豪斯与现代主义传播 · 知识图谱</title>
+<style>
+  :root { --bg:#f7f7f5; --panel:#ffffff; --line:#e3e2de; --ink:#1f1f1f; --muted:#767676; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; overflow:hidden; font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:var(--bg); color:var(--ink); }
+  #top { position:fixed; top:0; left:0; right:0; height:52px; display:flex; align-items:center; gap:14px; padding:0 16px; background:var(--panel); border-bottom:1px solid var(--line); z-index:10; }
+  #top h1 { font-size:15px; margin:0; font-weight:600; white-space:nowrap; }
+  #top .sub { color:var(--muted); font-size:12px; }
+  #search { flex:1; max-width:340px; padding:7px 12px; border:1px solid var(--line); border-radius:8px; font-size:13px; outline:none; }
+  #search:focus { border-color:#4E79A7; }
+  .btn { padding:6px 12px; font-size:12px; border:1px solid var(--line); background:var(--panel); border-radius:8px; cursor:pointer; white-space:nowrap; }
+  .btn:hover { background:#f0efec; }
+  .btn.on { background:#4E79A7; color:#fff; border-color:#4E79A7; }
+  #legend { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; }
+  #legend .lg { display:flex; align-items:center; gap:5px; font-size:12px; color:var(--muted); }
+  #legend .dot { width:10px; height:10px; border-radius:50%; }
+  #canvas { position:fixed; inset:52px 0 0 0; cursor:grab; }
+  #canvas:active { cursor:grabbing; }
+  #panel { position:fixed; top:68px; right:16px; width:320px; max-height:calc(100% - 84px); overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.10); padding:16px; display:none; z-index:20; }
+  #panel .pt { font-size:11px; color:var(--muted); margin:0 0 4px; }
+  #panel h2 { font-size:16px; margin:0 0 2px; }
+  #panel .en { font-size:12px; color:var(--muted); margin:0 0 8px; }
+  #panel .badge { display:inline-block; padding:2px 8px; font-size:11px; color:#fff; border-radius:10px; margin-bottom:8px; }
+  #panel .desc { font-size:13px; line-height:1.6; }
+  #panel .rel { margin-top:10px; border-top:1px solid var(--line); padding-top:8px; }
+  #panel .rel h3 { font-size:12px; margin:0 0 6px; color:var(--muted); }
+  #panel .rel div { font-size:12.5px; padding:3px 0; line-height:1.5; }
+  #panel .rel b { font-weight:600; }
+  #panel .close { position:absolute; top:10px; right:12px; cursor:pointer; color:var(--muted); font-size:16px; }
+  #hint { position:fixed; bottom:12px; left:16px; font-size:11px; color:var(--muted); z-index:5; }
+</style>
+</head>
+<body>
+<div id="top">
+  <h1>包豪斯与现代主义传播 <span class="sub">知识图谱</span></h1>
+  <input id="search" placeholder="搜索人物 / 机构 / 观念…" />
+  <button class="btn" id="btnLabels">关系标签</button>
+  <button class="btn" id="btnReset">复位</button>
+  <div id="legend"></div>
+</div>
+<canvas id="canvas"></canvas>
+<div id="panel"><span class="close" id="close">✕</span><p class="pt" id="p-type"></p><h2 id="p-title"></h2><p class="en" id="p-en"></p><span class="badge" id="p-badge"></span><p class="desc" id="p-desc"></p><div class="rel" id="p-rel"></div></div>
+<div id="hint">滚轮缩放 · 拖拽空白平移 · 拖拽节点移动 · 悬停高亮邻域 · 点击查看卡片</div>
+
+<script>
+const DATA = {"nodes":[{"id":"barcelona-pavilion","label":"巴塞罗那德国馆","title":"巴塞罗那德国馆","name_en":"Barcelona Pavilion","type":"building","typeCn":"建筑","color":"#E15759","desc":"米斯·凡·德·罗1929年为巴塞罗那国际博览会设计的德国馆，附加了镀铬框架皮革座椅等陈设。"},{"id":"bauhaus-dessau-building","label":"德绍包豪斯校舍","title":"德绍包豪斯校舍","name_en":"Bauhaus Dessau Building","type":"building","typeCn":"建筑","color":"#E15759","desc":"由格罗皮乌斯整合各工作室、德绍市政府出资兴建的包豪斯校舍，1926年完工，是现代主义理性主义的展示之作。"},{"id":"haus-am-horn","label":"霍恩街住宅","title":"霍恩街住宅（Haus am Horn）","name_en":"Haus am Horn","type":"building","typeCn":"建筑","color":"#E15759","desc":"1923年为包豪斯展设计建造的样板住宅，被视为廉价型大批量产品设计的范本。"},{"id":"art-and-technology-unity","label":"艺术与技术的结合","title":"艺术与技术的结合","name_en":"Unity of Art and Technology","type":"concept","typeCn":"观念","color":"#59A14F","desc":"格罗皮乌斯在1923年包豪斯展演讲中阐述的新理念，主张艺术与技术在设计中结合，并以廉价型大批量产品为范本。"},{"id":"die-neue-typographie-concept","label":"新版式","title":"新版式（The New Typography）","name_en":"The New Typography","type":"concept","typeCn":"观念","color":"#59A14F","desc":"现代图像设计的准则体系，主张版式无碍于交流、以摄影取代绘画、无衬线字体与不对称排布；由莫霍利-纳吉率先表述、奇肖尔德系统倡导。"},{"id":"functionalism","label":"功能主义","title":"功能主义（Functionalism）","name_en":"Functionalism","type":"concept","typeCn":"观念","color":"#59A14F","desc":"以简约、功能性为取向的设计观念，在包豪斯金属工作室与德国字体、陶瓷设计中被反复提及的理性审美方向。"},{"id":"neue-sachlichkeit","label":"新写实主义","title":"新写实主义（Neue Sachlichkeit）","name_en":"Neue Sachlichkeit","type":"concept","typeCn":"观念","color":"#59A14F","desc":"1924年道威斯计划实施后取代战后表现主义、成为进步艺术、设计与建筑标志的理性审美观念。"},{"id":"production-art","label":"生产艺术","title":"生产艺术（Production Art）","name_en":"Production Art","type":"concept","typeCn":"观念","color":"#59A14F","desc":"苏联艺术部理论家讨论的关于生产过程与\"艺术家—制造商\"角色的思想整体，主张画家从画架转向生产。"},{"id":"purism","label":"纯粹主义","title":"纯粹主义（Purism）","name_en":"Purism","type":"concept","typeCn":"观念","color":"#59A14F","desc":"勒·柯布西耶与画家奥泽方在《新精神》杂志上提出的艺术主张，宣传一种能「代表感觉和思想的普遍属性」的艺术，其哲学延伸至建筑与设计，是勒·柯布西耶现代主义的思想内核。"},{"id":"socialist-cathedral","label":"社会主义大教堂","title":"社会主义大教堂（包豪斯宣言理想）","name_en":"Socialist Cathedral","type":"concept","typeCn":"观念","color":"#59A14F","desc":"格罗皮乌斯在包豪斯成立宣言中展现的乌托邦理想——将各手工业门类汇聚于共同目的之下、如大教堂般的伟大建筑。"},{"id":"standardization-debate","label":"标准化之争","title":"标准化之争","name_en":"Standardization Debate","type":"concept","typeCn":"观念","color":"#59A14F","desc":"1914年科隆博览会上，穆特休斯与凡·德·维尔德就工业生产中的标准化问题展开的争论，因一战中止，战后被\"无装饰的形式\"展再度提出。"},{"id":"constructivism","label":"构成主义","title":"构成主义（Constructivism）","name_en":"Constructivism","type":"culture","typeCn":"文化","color":"#B07AA1","desc":"20世纪20年代苏联先锋派中弥散共享的运动与形态，反对\"为艺术而艺术\"，主张共产主义在工业生产中的表达。"},{"id":"scandinavian-modern","label":"斯堪的纳维亚现代","title":"斯堪的纳维亚现代（Scandinavian Modern）","name_en":"Scandinavian Modern","type":"culture","typeCn":"文化","color":"#B07AA1","desc":"两次世界大战之间在瑞典、丹麦、挪威、芬兰形成的现代设计取向（又称「北欧现代」／「北欧功能主义」），以功能主义（funkis）的本地化、对自然材料（木、织物）的偏爱与「为所有人设计良品」的社会理想为特征，区别于德国包豪斯的钢铁／工业美学。"},{"id":"suprematism","label":"至上主义","title":"至上主义（Suprematism）","name_en":"Suprematism","type":"culture","typeCn":"文化","color":"#B07AA1","desc":"1915年由马列维奇发起的俄国先锋派运动与抽象形式语言，主张以紧凑形式将抽象彩色图形组合成图案。"},{"id":"bauhaus-closure","label":"包豪斯关闭","title":"包豪斯关闭（1933）","name_en":"Closure of the Bauhaus (1933)","type":"event","typeCn":"事件","color":"#FF9DA7","desc":"1932年末德绍议会关闭包豪斯后，米斯将学校迁往柏林，最终于1933年8月关闭。"},{"id":"bauhaus-exhibition-1923","label":"1923年包豪斯展","title":"1923年包豪斯展","name_en":"Bauhaus Exhibition of 1923","type":"event","typeCn":"事件","color":"#FF9DA7","desc":"1923年格罗皮乌斯在图林根政府压力下发起、汇集各工作室学生作品的展览，成为公众关系的成功典范。"},{"id":"bauhaus-founding","label":"包豪斯成立","title":"包豪斯成立（1919）","name_en":"Founding of the Bauhaus (1919)","type":"event","typeCn":"事件","color":"#FF9DA7","desc":"1919年包豪斯在魏玛成立，格罗皮乌斯出任校长，并发表融合艺术工作者协会理念的成立宣言。"},{"id":"bauhaus-move-to-dessau","label":"包豪斯迁德绍","title":"包豪斯迁德绍（1925）","name_en":"Move of the Bauhaus to Dessau (1925)","type":"event","typeCn":"事件","color":"#FF9DA7","desc":"1924年图林根议会关闭包豪斯后，包豪斯于次年在德绍复校。"},{"id":"moma-bauhaus-1938","label":"1938年MoMA包豪斯展","title":"1938年MoMA包豪斯展（MoMA Bauhaus Exhibition, 1938）","name_en":"MoMA Bauhaus Exhibition, 1938","type":"event","typeCn":"事件","color":"#FF9DA7","desc":"1938 年现代艺术博物馆举办的包豪斯展由前包豪斯教师赫伯特·拜耶设计，缘起于 1927 年巴瑞与约翰逊赴欧参观包豪斯的印象及 1937 年格罗皮乌斯移民美国；开幕时批评家和公众关注不高。[S1，L154、L156]"},{"id":"moma-international-style-1932","label":"1932年MoMA国际风格展","title":"1932年MoMA国际风格展（MoMA International Style Exhibition, 1932）","name_en":"MoMA International Style Exhibition, 1932","type":"event","typeCn":"事件","color":"#FF9DA7","desc":"1932 年现代艺术博物馆举办的「国际主义风格展」由历史学家亨利·卢赛尔·希区柯克和建筑师菲利普·约翰逊策展，展出大量近期欧洲和美国建筑，代表一套基于清晰体量和减少装饰的统一原则。[S1，L147]"},{"id":"weissenhof-exhibition","label":"魏森霍夫国际建筑展","title":"魏森霍夫国际建筑展（1927）","name_en":"Weissenhof Housing Exhibition (1927)","type":"event","typeCn":"事件","color":"#FF9DA7","desc":"1927年由德意志制造联盟在斯图加特举办、米斯·凡·德·罗主持的住宅设计展，成为先进建筑思想的展示平台。"},{"id":"aeg","label":"德国通用电气公司","title":"德国通用电气公司（AEG）","name_en":"AEG","type":"institution","typeCn":"机构","color":"#F28E2B","desc":"德国最大的电器产品生产商，1907—1914年聘请彼得·贝伦斯任艺术总监，开创企业整体设计的先例。"},{"id":"arbeitsrat-fur-kunst","label":"艺术委员会","title":"艺术委员会（Arbeitsrat für Kunst）","name_en":"Arbeitsrat für Kunst","type":"institution","typeCn":"机构","color":"#F28E2B","desc":"一战后的左翼艺术与建筑家团体，反对工业设计、追求前工业社会理想，格罗皮乌斯与陶特为其代表人物。"},{"id":"bauhaus","label":"包豪斯","title":"包豪斯（Bauhaus）","name_en":"Bauhaus","type":"institution","typeCn":"机构","color":"#F28E2B","desc":"1919年成立于魏玛的现代设计学校，历经魏玛—德绍—柏林三阶段，1933年关闭；本专题的核心节点。"},{"id":"black-mountain-college","label":"黑山学院","title":"黑山学院（Black Mountain College）","name_en":"Black Mountain College","type":"institution","typeCn":"机构","color":"#F28E2B","desc":"黑山学院是一所实验性的学校，成立于 1933 年，包含视觉、文化、戏剧和音乐艺术等专业。前包豪斯教师约瑟夫·阿尔伯斯在此保留了包豪斯精神，其妻安妮·阿尔伯斯负责编织与纺织品设计车间。[S1，L645]"},{"id":"cranbrook-academy","label":"克兰布鲁克学院","title":"克兰布鲁克学院（Cranbrook Academy of Art）","name_en":"Cranbrook Academy of Art","type":"institution","typeCn":"机构","color":"#F28E2B","desc":"克兰布鲁克学院是 1932 年在密歇根布卢姆菲尔德山创办的艺术学院，植根于艺术与工艺美术运动和斯堪的纳维亚民族浪漫主义理念，首任院长为芬兰建筑师埃利尔·沙里宁。[S1，L623–L625]"},{"id":"deutscher-werkbund","label":"德意志制造联盟","title":"德意志制造联盟（Deutscher Werkbund）","name_en":"Deutscher Werkbund","type":"institution","typeCn":"机构","color":"#F28E2B","desc":"1907年成立的德国组织，致力于联合艺术家与工业人士共同打造更优秀品质的德国产品，是现代设计与工业联合的先驱。"},{"id":"isokon","label":"伊索康","title":"伊索康（Isokon）","name_en":"Isokon","type":"institution","typeCn":"机构","color":"#F28E2B","desc":"1933 年由杰克·普里查德与威尔斯·科茨在伦敦创立的现代家具与建筑设计公司，以朗街公寓（Lawn Road Flats）和胶合板家具著称；流亡英国的包豪斯人物格罗皮乌斯、布劳耶、莫霍利-纳吉曾参与其设计，是包豪斯／大陆现代主义在英国落地的重要载体。"},{"id":"moma","label":"现代艺术博物馆","title":"现代艺术博物馆（MoMA）","name_en":"MoMA","type":"institution","typeCn":"机构","color":"#F28E2B","desc":"现代艺术博物馆（MoMA）是 1929 年创建于纽约的现代艺术与雕塑博物馆，后将其展示功能扩展到建筑和设计；其策展人以「国际主义风格」的纯粹性贬斥商业化的「现代主义」（modernistic），并举办 1932 年国际风格展、1938 年包豪斯展等关键展览。[S1，L145、L147、L154、L156]"},{"id":"new-bauhaus-chicago","label":"新包豪斯／芝加哥设计学校","title":"新包豪斯／芝加哥设计学校（New Bauhaus / Institute of Design）","name_en":"New Bauhaus / Institute of Design","type":"institution","typeCn":"机构","color":"#F28E2B","desc":"新包豪斯（后称芝加哥设计学校、设计学院）是 1937 年由前包豪斯教师拉兹洛·莫霍利-纳吉受民间组织邀请在芝加哥主持的设计学校，课程核心为基础课，源自包豪斯，1949 年并入伊利诺伊理工大学。[S1，L633、L639、L637]"},{"id":"novembergruppe","label":"十一月学社","title":"十一月学社（Novembergruppe）","name_en":"Novembergruppe","type":"institution","typeCn":"机构","color":"#F28E2B","desc":"一战后的激进艺术组织，与艺术委员会同属左翼文化团体，反对工业设计、追求前工业社会理想。"},{"id":"vkhutemas","label":"莫斯科高等艺术暨技术学院","title":"莫斯科高等艺术暨技术学院（Vkhutemas）","name_en":"Vkhutemas","type":"institution","typeCn":"机构","color":"#F28E2B","desc":"1920年由列宁签署国家法令建立的苏联设计学校，为工业行业培养艺术和设计大师，是包豪斯的苏联平行对照机构。"},{"id":"alexander-rodchenko","label":"亚历山大·罗德琴科","title":"亚历山大·罗德琴科（Alexander Rodchenko）","name_en":"Alexander Rodchenko","type":"person","typeCn":"人物","color":"#4E79A7","desc":"苏联构成主义运动中心人物、设计师与摄影师，莫斯科高等艺术暨技术学院金工系主管与基础课教师，设计了苏联第一套工业设计课程。"},{"id":"alfred-h-barr","label":"小阿尔弗雷德·H·巴尔","title":"小阿尔弗雷德·H·巴尔（Alfred H. Barr Jr.）","name_en":"Alfred H. Barr Jr.","type":"person","typeCn":"人物","color":"#4E79A7","desc":"小阿尔弗雷德·H·巴尔是现代艺术博物馆的经理（馆长），前艺术史教授。本章载其将 MoMA 的展示功能从现代艺术与雕塑扩展到建筑和设计，1927 年与约翰逊赴欧参观包豪斯，并主导 1934 年「机器艺术展」及「国际主义风格」纯粹性的策展立场。[S1，L147、L149、L154]"},{"id":"anni-albers","label":"安妮·阿尔伯斯","title":"安妮·阿尔伯斯（Anni Albers）","name_en":"Anni Albers","type":"person","typeCn":"人物","color":"#4E79A7","desc":"安妮·阿尔伯斯是德裔编织与纺织品设计师、教育者，约瑟夫·阿尔伯斯之妻。本章载其曾在包豪斯岗塔·斯托尔策手下学习编织，1933 年与丈夫移居美国，同年黑山学院成立，她在该校负责编织与纺织品设计车间。[S1，L645]"},{"id":"bruno-taut","label":"布鲁诺·陶特","title":"布鲁诺·陶特（Bruno Taut）","name_en":"Bruno Taut","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德国建筑师，艺术委员会（Arbeitsrat für Kunst）创建者之一，表现主义代表人物，主张回归手工业与农业的小型社会。"},{"id":"el-lissitzky","label":"埃尔·利西茨基","title":"埃尔·利西茨基（El Lissitzky）","name_en":"El Lissitzky","type":"person","typeCn":"人物","color":"#4E79A7","desc":"俄罗斯艺术家、建筑师，德国构成派核心人物，以出版物版式与书籍封面设计展现构成艺术价值。"},{"id":"gunta-stolzl","label":"根塔·斯托尔策","title":"根塔·斯托尔策（Gunta Stötzl）","name_en":"Gunta Stötzl","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德国纺织设计师，包豪斯学生出身、德绍时期纺织工作室管理者，引导纺织转向机器化生产的新材料训练。"},{"id":"hannes-meyer","label":"汉内斯·迈耶","title":"汉内斯·迈耶（Hannes Meyer）","name_en":"Hannes Meyer","type":"person","typeCn":"人物","color":"#4E79A7","desc":"瑞士建筑师，包豪斯第二任校长（1928—1930），持左倾现代社会主义理念，关注从社会与经济角度建造合理合用住宅。"},{"id":"henry-van-de-velde","label":"亨利·凡·德·维尔德","title":"亨利·凡·德·维尔德（Henry van de Velde）","name_en":"Henry van de Velde","type":"person","typeCn":"人物","color":"#4E79A7","desc":"比利时新艺术运动设计师，魏玛工艺美术学校校长，制造联盟中反对强制标准、主张艺术家自由创作的代表人物。"},{"id":"herbert-bayer","label":"赫伯特·拜尔","title":"赫伯特·拜尔（Herbert Bayer）","name_en":"Herbert Bayer","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德国平面设计师，包豪斯学生出身、德绍时期负责全校图像设计，设计「通用」字母表，后赴美为1938年MoMA包豪斯展策展设计。"},{"id":"hermann-muthesius","label":"赫尔曼·穆特休斯","title":"赫尔曼·穆特休斯（Hermann Muthesius）","name_en":"Hermann Muthesius","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德国设计理论家、建筑师，德意志制造联盟成立中的领导人物，主张标准化（类型化）与优质德国产品。"},{"id":"jan-tschichold","label":"扬·奇肖尔德","title":"扬·奇肖尔德（Jan Tschichold）","name_en":"Jan Tschichold","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德国版式设计师，「新版式」（The New Typography）的主要倡导者，1928年出版同名纲领性著作。"},{"id":"johannes-itten","label":"约翰内斯·伊顿","title":"约翰内斯·伊顿（Johannes Itten）","name_en":"Johannes Itten","type":"person","typeCn":"人物","color":"#4E79A7","desc":"瑞士艺术家，包豪斯基础课程（Vorkurs）首任教师，其对比理论与拜火教信仰深刻影响早期包豪斯教学。"},{"id":"josef-albers","label":"约瑟夫·阿尔伯斯","title":"约瑟夫·阿尔伯斯（Josef Albers）","name_en":"Josef Albers","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德国艺术家与设计教育者，包豪斯学生出身的基础课程教员，1933年赴美后在黑山学院延续包豪斯精神。"},{"id":"kazimir-malevich","label":"卡西米尔·马列维奇","title":"卡西米尔·马列维奇（Kazimir Malevich）","name_en":"Kazimir Malevich","type":"person","typeCn":"人物","color":"#4E79A7","desc":"至上主义运动的发起者，维特伯斯克艺术学院主要人物，1913年创作《黑方块》。"},{"id":"laszlo-moholy-nagy","label":"拉兹洛·莫霍利-纳吉","title":"拉兹洛·莫霍利-纳吉（László Moholy-Nagy）","name_en":"László Moholy-Nagy","type":"person","typeCn":"人物","color":"#4E79A7","desc":"匈牙利艺术家、设计师与教育者，包豪斯第一位对工业设计产生浓厚兴趣的教员，后赴美国主持「新包豪斯」（芝加哥）。"},{"id":"le-corbusier","label":"勒·柯布西耶","title":"勒·柯布西耶（Le Corbusier）","name_en":"Le Corbusier","type":"person","typeCn":"人物","color":"#4E79A7","desc":"瑞士出生的建筑师，20 世纪 20 年代在法国领导「新精神」与纯粹主义运动，以「机器美学」与「住宅是居住的机器」著称，是两次大战之间法国现代主义（区别于装饰艺术／奢侈品路线）的核心人物。"},{"id":"lucia-moholy","label":"露西娅·莫霍利","title":"露西娅·莫霍利（Lucia Moholy）","name_en":"Lucia Moholy","type":"person","typeCn":"人物","color":"#4E79A7","desc":"摄影师，拉兹洛·莫霍利-纳吉的第一任妻子，包豪斯时期的摄影记录者，后在伊顿学校教授摄影。"},{"id":"lyonel-feininger","label":"里奥奈尔·费宁格","title":"里奥奈尔·费宁格（Lyonel Feininger）","name_en":"Lyonel Feininger","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德裔美国画家，包豪斯教员，创作包豪斯成立宣言封面的「社会主义大教堂」木刻版画。"},{"id":"marcel-breuer","label":"马塞尔·布劳耶","title":"马塞尔·布劳耶（Marcel Breuer）","name_en":"Marcel Breuer","type":"person","typeCn":"人物","color":"#4E79A7","desc":"匈牙利籍家具设计师，包豪斯学生出身、德绍时期掌管家具工作室，钢管家具（瓦西里椅、西斯卡椅）的开创者。"},{"id":"marianne-brandt","label":"玛丽安·布兰德","title":"玛丽安·布兰德（Marianne Brandt）","name_en":"Marianne Brandt","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德国金属设计师，包豪斯金属工作室中唯一的女性学生，以「康登」（Kandem）床头灯等灯具设计著称。"},{"id":"mies-van-der-rohe","label":"米斯·凡·德·罗","title":"米斯·凡·德·罗（Mies van der Rohe）","name_en":"Mies van der Rohe","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德国建筑师，包豪斯末任校长（1930—1933），将学校重心转向建筑与室内设计，1933年纳粹上台后关闭包豪斯。"},{"id":"oskar-schlemmer","label":"奥斯卡·施莱默","title":"奥斯卡·施莱默（Oskar Schlemmer）","name_en":"Oskar Schlemmer","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德国艺术家，包豪斯教员，1922年创作包豪斯校徽（环绕学校名称的人物侧面头像），后主持剧场工作室。"},{"id":"paul-klee","label":"保罗·克利","title":"保罗·克利（Paul Klee）","name_en":"Paul Klee","type":"person","typeCn":"人物","color":"#4E79A7","desc":"瑞士画家，包豪斯教员，其基础设计课程是对伊顿基础课程的补充。"},{"id":"peter-behrens","label":"彼得·贝伦斯","title":"彼得·贝伦斯（Peter Behrens）","name_en":"Peter Behrens","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德国建筑师、设计师，工业设计先驱，1907—1914年任AEG艺术总监，首次以设计师身份掌控一家大公司的整个设计过程。"},{"id":"philip-johnson","label":"菲利普·约翰逊","title":"菲利普·约翰逊（Philip Johnson）","name_en":"Philip Johnson","type":"person","typeCn":"人物","color":"#4E79A7","desc":"菲利普·约翰逊是建筑师。本章载其 1932 年与亨利·卢赛尔·希区柯克共同策展现代艺术博物馆「国际主义风格展」，1934 年与巴瑞举办「机器艺术展」，1927 年曾与巴瑞赴欧参观包豪斯。[S1，L147、L149、L154]"},{"id":"theo-van-doesburg","label":"西奥·凡·杜斯堡","title":"西奥·凡·杜斯堡（Theo van Doesburg）","name_en":"Theo van Doesburg","type":"person","typeCn":"人物","color":"#4E79A7","desc":"荷兰艺术家，风格派（De Stijl）创始人、德国构成派核心成员，兼有达达主义者身份。"},{"id":"varvara-stepanova","label":"瓦尔瓦拉·斯捷潘诺娃","title":"瓦尔瓦拉·斯捷潘诺娃（Varvara Stepanova）","name_en":"Varvara Stepanova","type":"person","typeCn":"人物","color":"#4E79A7","desc":"苏联构成主义设计师、纺织与服装设计者，罗德琴科之妻，构成主义第一小组成员，\"工作服\"理论的提出者。"},{"id":"vladimir-tatlin","label":"弗拉基米尔·塔特林","title":"弗拉基米尔·塔特林（Vladimir Tatlin）","name_en":"Vladimir Tatlin","type":"person","typeCn":"人物","color":"#4E79A7","desc":"苏联先锋派画家、设计师，人民教育委员会艺术部成员，创作《第三国际纪念塔》，后任教于莫斯科高等艺术暨技术学院木工系。"},{"id":"walter-gropius","label":"沃尔特·格罗皮乌斯","title":"沃尔特·格罗皮乌斯（Walter Gropius）","name_en":"Walter Gropius","type":"person","typeCn":"人物","color":"#4E79A7","desc":"现代主义建筑师，包豪斯首任校长（1919—1928），后流亡美国任哈佛大学建筑系系主任；本专题中包豪斯的核心组织者与观念来源。"},{"id":"wassily-kandinsky","label":"瓦西里·康定斯基","title":"瓦西里·康定斯基（Wassily Kandinsky）","name_en":"Wassily Kandinsky","type":"person","typeCn":"人物","color":"#4E79A7","desc":"俄罗斯艺术家，包豪斯教员，教学工作主要在工作室之外，其理论对工作室生产产生一定影响。"},{"id":"wilhelm-wagenfeld","label":"威廉·瓦根费尔德","title":"威廉·瓦根费尔德（Wilhelm Wagenfeld）","name_en":"Wilhelm Wagenfeld","type":"person","typeCn":"人物","color":"#4E79A7","desc":"德国设计师，包豪斯金属工作室学生，以MT8台灯与耶钠玻璃厂玻璃器皿设计著称。"},{"id":"berlin","label":"柏林","title":"柏林（Berlin）","name_en":"Berlin","type":"place","typeCn":"地点","color":"#BAB0AC","desc":"德国首都与包豪斯柏林时期所在地，也是德国图像设计的活动中心之一。"},{"id":"chicago","label":"芝加哥","title":"芝加哥（Chicago）","name_en":"Chicago","type":"place","typeCn":"地点","color":"#BAB0AC","desc":"芝加哥是美国中西部工业城市，20 世纪 30 年代成为少数欧洲移民设计师迁入的设计中心之一，举办 1933—1934 年「世纪进程展」，并为 1937 年新包豪斯（芝加哥设计学校）的所在地。[S1，L75、L93、L633、L657]"},{"id":"dessau","label":"德绍","title":"德绍（Dessau）","name_en":"Dessau","type":"place","typeCn":"地点","color":"#BAB0AC","desc":"包豪斯德绍时期所在地，市长弗里茨·赫西为实现现代化工业城市梦想而接纳包豪斯复校。"},{"id":"moscow","label":"莫斯科","title":"莫斯科（Moscow）","name_en":"Moscow","type":"place","typeCn":"地点","color":"#BAB0AC","desc":"苏联城市与设计活动中心之一，莫斯科高等艺术暨技术学院所在地。"},{"id":"weimar","label":"魏玛","title":"魏玛（Weimar）","name_en":"Weimar","type":"place","typeCn":"地点","color":"#BAB0AC","desc":"魏玛共和国议会所在地与包豪斯诞生地，曾是歌德与席勒生活的小城。"},{"id":"bauhaus-manifesto","label":"包豪斯宣言","title":"包豪斯宣言（Bauhaus Manifesto）","name_en":"Bauhaus Manifesto","type":"publication","typeCn":"出版物","color":"#9C755F","desc":"格罗皮乌斯融合艺术工作者协会理念写成的包豪斯成立宣言，主张所有手工业置于大建筑的体系下。"},{"id":"bauhausbucher","label":"包豪斯丛书","title":"包豪斯丛书（Bauhausbücher）","name_en":"Bauhausbücher","type":"publication","typeCn":"出版物","color":"#9C755F","desc":"格罗皮乌斯要求莫霍利-纳吉合作编辑的包豪斯系列丛书，1925—1929年间完成第一套，计划50本、出版14本。"},{"id":"de-stijl-journal","label":"《风格》","title":"《风格》（De Stijl）","name_en":"De Stijl","type":"publication","typeCn":"出版物","color":"#9C755F","desc":"荷兰风格派刊物，创办者为凡·杜斯伯格，与德国构成派同源交汇。"},{"id":"die-neue-typographie-book","label":"《新版式》","title":"《新版式》（Die Neue Typographie）","name_en":"Die Neue Typographie","type":"publication","typeCn":"出版物","color":"#9C755F","desc":"扬·奇肖尔德1928年出版的著作，系统阐释\"新版式\"准则在各图形设计门类中的应用。"},{"id":"gebrauchsgraphik","label":"《国际广告艺术》","title":"《国际广告艺术》（Gebrauchsgraphik）","name_en":"Gebrauchsgraphik","type":"publication","typeCn":"出版物","color":"#9C755F","desc":"以\"国际广告艺术\"为名的德国商业艺术杂志，编辑为H.K.弗伦策尔，使德国商业艺术获得国际身份。"},{"id":"lesprit-nouveau","label":"《新精神》","title":"《新精神》（L'Esprit Nouveau）","name_en":"L'Esprit Nouveau","type":"publication","typeCn":"出版物","color":"#9C755F","desc":"1920 年由勒·柯布西耶、奥泽方与德尔梅在巴黎创办的杂志，是「新精神」、纯粹主义与机器美学的阵地，后由勒·柯布西耶将过往论文编为《今日装饰艺术》。"},{"id":"cantilever-chair","label":"悬臂椅","title":"悬臂椅","name_en":"Cantilever Chair","type":"term","typeCn":"术语","color":"#EDC948","desc":"以钢管制成的整体框架为支撑、无后腿而悬挑承重的座椅类型，由马特·斯坦率先设计、米斯与布劳耶等发展。"},{"id":"din","label":"德国工业标准","title":"德国工业标准（DIN）","name_en":"DIN","type":"term","typeCn":"术语","color":"#EDC948","desc":"德国标准委员会（成立于1916年）颁布的系列工业标准，在图形设计领域最大影响是引入纸张标准尺寸。"},{"id":"fraktur","label":"德国黑体字母","title":"德国黑体字母（Fraktur）","name_en":"Fraktur","type":"term","typeCn":"术语","color":"#EDC948","desc":"德国的传统黑体（哥特体）字母，1933年纳粹上台后被用作取代国际现代主义设计风格的民族主义字体形式。"},{"id":"montage","label":"蒙太奇","title":"蒙太奇","name_en":"Montage","type":"term","typeCn":"术语","color":"#EDC948","desc":"收集并重新排列图像碎片以展现新内涵的图像技术，为达达主义者用作反抗手段，后被哈特菲尔德发展为政治鼓动手段。"},{"id":"rationalization","label":"合理化","title":"合理化","name_en":"Rationalization","type":"term","typeCn":"术语","color":"#EDC948","desc":"20世纪20年代德国大公司为提高组织和生产效率而推行的方案，意味着效率与标准，由德国标准委员会倡导。"},{"id":"sans-serif","label":"无衬线字体","title":"无衬线字体","name_en":"Sans-serif","type":"term","typeCn":"术语","color":"#EDC948","desc":"无装饰衬线的现代字体形式，是\"新版式\"与现代字体设计（几何体、未来体等）的核心字体选择。"},{"id":"standardization","label":"标准化","title":"标准化","name_en":"Standardization","type":"term","typeCn":"术语","color":"#EDC948","desc":"在工业生产中以统一标准制造产品或设定尺寸的方法，是制造联盟内部争论、合理化运动与德国工业标准（DIN）的核心词。"},{"id":"vorkurs","label":"基础课程","title":"基础课程（Vorkurs）","name_en":"Vorkurs","type":"term","typeCn":"术语","color":"#EDC948","desc":"包豪斯教程中为学生进入专业工作室打基础的入门课程，由伊顿开创并讲授，后由莫霍利-纳吉接管。"},{"id":"barcelona-chair","label":"巴塞罗那椅","title":"巴塞罗那椅（Barcelona Chair）","name_en":"Barcelona Chair","type":"work","typeCn":"作品","color":"#76B7B2","desc":"米斯·凡·德·罗1929年设计巴塞罗那国际博览会德国馆时附加的两张镀铬框架皮革座椅。"},{"id":"black-square","label":"黑方块","title":"黑方块（Black Square）","name_en":"Black Square","type":"work","typeCn":"作品","color":"#76B7B2","desc":"马列维奇1913年创作的至上主义绘画，一个以白色为底色的直线图形，代表\"零度作画\"。"},{"id":"mt8-lamp","label":"MT8台灯","title":"MT8台灯（Wagenfeld Lamp）","name_en":"Wagenfeld Lamp","type":"work","typeCn":"作品","color":"#76B7B2","desc":"卡尔·雅各布·尤克尔与威廉·华根菲尔德1924年合作设计的台灯，运用莫霍利-纳吉的几何设计语言。"},{"id":"third-international-monument","label":"第三国际纪念塔","title":"第三国际纪念塔（Tatlin's Tower）","name_en":"Monument to the Third International (Tatlin's Tower)","type":"work","typeCn":"作品","color":"#76B7B2","desc":"弗拉基米尔·塔特林创作的第三国际纪念塔模型，木质螺旋结构配三个旋转玻璃构件，成为革命抱负的象征。"},{"id":"wassily-chair","label":"瓦西里椅","title":"瓦西里椅（Wassily Chair）","name_en":"Wassily Chair","type":"work","typeCn":"作品","color":"#76B7B2","desc":"马塞尔·布劳耶1925年设计的钢管椅，德绍时代最具影响的作品，因受赠同事康定斯基而得名。"}],"edges":[{"source":"walter-gropius","target":"peter-behrens","pred":"trained_by","predCn":"师从","ev":"S1:L23"},{"source":"walter-gropius","target":"bauhaus","pred":"directed","predCn":"主持","ev":"S1:L23"},{"source":"walter-gropius","target":"deutscher-werkbund","pred":"member_of","predCn":"任职","ev":"S1:L23"},{"source":"walter-gropius","target":"arbeitsrat-fur-kunst","pred":"member_of","predCn":"任职","ev":"S1:L23"},{"source":"hannes-meyer","target":"walter-gropius","pred":"successor_of","predCn":"继任","ev":"S1:L273"},{"source":"hannes-meyer","target":"bauhaus","pred":"directed","predCn":"主持","ev":"S1:L273"},{"source":"mies-van-der-rohe","target":"hannes-meyer","pred":"successor_of","predCn":"继任","ev":"S1:L283"},{"source":"mies-van-der-rohe","target":"bauhaus","pred":"directed","predCn":"主持","ev":"S1:L283"},{"source":"mies-van-der-rohe","target":"deutscher-werkbund","pred":"member_of","predCn":"任职","ev":"S2:L144"},{"source":"johannes-itten","target":"bauhaus","pred":"taught_at","predCn":"任教于","ev":"S1:L119"},{"source":"laszlo-moholy-nagy","target":"bauhaus","pred":"taught_at","predCn":"任教于","ev":"S1:L139"},{"source":"laszlo-moholy-nagy","target":"new-bauhaus-chicago","pred":"directed","predCn":"主持","ev":"S2:L633"},{"source":"josef-albers","target":"bauhaus","pred":"studied_at","predCn":"就读于","ev":"S1:L229"},{"source":"josef-albers","target":"bauhaus","pred":"taught_at","predCn":"任教于","ev":"S1:L229"},{"source":"josef-albers","target":"black-mountain-college","pred":"taught_at","predCn":"任教于","ev":"S2:L645"},{"source":"marcel-breuer","target":"bauhaus","pred":"studied_at","predCn":"就读于","ev":"S1:L150"},{"source":"marcel-breuer","target":"bauhaus","pred":"taught_at","predCn":"任教于","ev":"S1:L229"},{"source":"marcel-breuer","target":"wassily-chair","pred":"creator_of","predCn":"创作","ev":"S1:L239"},{"source":"herbert-bayer","target":"bauhaus","pred":"studied_at","predCn":"就读于","ev":"S1:L164"},{"source":"herbert-bayer","target":"bauhaus","pred":"taught_at","predCn":"任教于","ev":"S1:L229"},{"source":"wassily-kandinsky","target":"bauhaus","pred":"taught_at","predCn":"任教于","ev":"S1:L131"},{"source":"paul-klee","target":"bauhaus","pred":"taught_at","predCn":"任教于","ev":"S1:L131"},{"source":"lyonel-feininger","target":"bauhaus","pred":"taught_at","predCn":"任教于","ev":"S1:L111"},{"source":"oskar-schlemmer","target":"bauhaus","pred":"taught_at","predCn":"任教于","ev":"S1:L131"},{"source":"marianne-brandt","target":"bauhaus","pred":"studied_at","predCn":"就读于","ev":"S1:L139"},{"source":"wilhelm-wagenfeld","target":"bauhaus","pred":"studied_at","predCn":"就读于","ev":"S1:L180"},{"source":"wilhelm-wagenfeld","target":"mt8-lamp","pred":"creator_of","predCn":"创作","ev":"S1:L141"},{"source":"gunta-stolzl","target":"bauhaus","pred":"studied_at","predCn":"就读于","ev":"S1:L229"},{"source":"gunta-stolzl","target":"bauhaus","pred":"taught_at","predCn":"任教于","ev":"S1:L229"},{"source":"jan-tschichold","target":"die-neue-typographie-concept","pred":"proposed","predCn":"提出","ev":"S1:L418"},{"source":"jan-tschichold","target":"die-neue-typographie-book","pred":"author_of","predCn":"著","ev":"S1:L424"},{"source":"hermann-muthesius","target":"deutscher-werkbund","pred":"member_of","predCn":"任职","ev":"S1:L126"},{"source":"henry-van-de-velde","target":"deutscher-werkbund","pred":"member_of","predCn":"任职","ev":"S1:L144"},{"source":"peter-behrens","target":"deutscher-werkbund","pred":"member_of","predCn":"任职","ev":"S1:L144"},{"source":"peter-behrens","target":"aeg","pred":"member_of","predCn":"任职","ev":"S1:L150"},{"source":"bruno-taut","target":"arbeitsrat-fur-kunst","pred":"founder_of","predCn":"创立","ev":"S1:L25"},{"source":"bruno-taut","target":"deutscher-werkbund","pred":"member_of","predCn":"任职","ev":"S1:L25"},{"source":"bauhaus","target":"weimar","pred":"located_in","predCn":"位于","ev":"S1:L109"},{"source":"bauhaus","target":"dessau","pred":"located_in","predCn":"位于","ev":"S1:L168"},{"source":"bauhaus","target":"berlin","pred":"located_in","predCn":"位于","ev":"S1:L285"},{"source":"walter-gropius","target":"art-and-technology-unity","pred":"elaborated","predCn":"阐释","ev":"S1:L158"},{"source":"walter-gropius","target":"socialist-cathedral","pred":"proposed","predCn":"提出","ev":"S1:L111"},{"source":"mies-van-der-rohe","target":"barcelona-chair","pred":"creator_of","predCn":"创作","ev":"S1:L349"},{"source":"mies-van-der-rohe","target":"barcelona-pavilion","pred":"creator_of","predCn":"创作","ev":"S1:L349"},{"source":"walter-gropius","target":"bauhaus-dessau-building","pred":"creator_of","predCn":"创作","ev":"S1:L235"},{"source":"walter-gropius","target":"bauhaus-manifesto","pred":"author_of","predCn":"著","ev":"S1:L23"},{"source":"laszlo-moholy-nagy","target":"bauhausbucher","pred":"author_of","predCn":"著","ev":"S1:L267"},{"source":"bauhaus-dessau-building","target":"dessau","pred":"located_in","predCn":"位于","ev":"S1:L235"},{"source":"bauhaus-exhibition-1923","target":"walter-gropius","pred":"organized_by","predCn":"举办","ev":"S1:L158"},{"source":"weissenhof-exhibition","target":"mies-van-der-rohe","pred":"organized_by","predCn":"举办","ev":"S1:L330"},{"source":"alexander-rodchenko","target":"vkhutemas","pred":"taught_at","predCn":"任教于","ev":"S1:L146"},{"source":"vladimir-tatlin","target":"third-international-monument","pred":"creator_of","predCn":"创作","ev":"S1:L116"},{"source":"kazimir-malevich","target":"suprematism","pred":"proposed","predCn":"提出","ev":"S1:L83"},{"source":"vkhutemas","target":"bauhaus","pred":"parallel_to","predCn":"平行对照","ev":"S1:L327"},{"source":"kazimir-malevich","target":"black-square","pred":"creator_of","predCn":"创作","ev":"S1:L83"},{"source":"vladimir-tatlin","target":"vkhutemas","pred":"taught_at","predCn":"任教于","ev":"S1:L160"},{"source":"vkhutemas","target":"moscow","pred":"located_in","predCn":"位于","ev":"S1:L138"},{"source":"anni-albers","target":"black-mountain-college","pred":"taught_at","predCn":"任教于","ev":"S1:L645"},{"source":"anni-albers","target":"bauhaus","pred":"studied_at","predCn":"就读于","ev":"S1:L645"},{"source":"anni-albers","target":"gunta-stolzl","pred":"trained_by","predCn":"师从","ev":"S1:L645"},{"source":"new-bauhaus-chicago","target":"bauhaus","pred":"evolved_from","predCn":"继承自","ev":"S1:L639"},{"source":"new-bauhaus-chicago","target":"chicago","pred":"located_in","predCn":"位于","ev":"S1:L633"},{"source":"alfred-h-barr","target":"moma","pred":"directed","predCn":"主持","ev":"S1:L147"},{"source":"moma-international-style-1932","target":"moma","pred":"organized_by","predCn":"举办","ev":"S1:L147"},{"source":"moma-international-style-1932","target":"philip-johnson","pred":"organized_by","predCn":"举办","ev":"S1:L147"},{"source":"moma-bauhaus-1938","target":"moma","pred":"organized_by","predCn":"举办","ev":"S1:L154"},{"source":"le-corbusier","target":"purism","pred":"proposed","predCn":"提出","ev":"S1:L69"},{"source":"le-corbusier","target":"lesprit-nouveau","pred":"author_of","predCn":"著","ev":"S1:L69"},{"source":"walter-gropius","target":"isokon","pred":"directed","predCn":"主持","ev":"S1:L101"},{"source":"marcel-breuer","target":"isokon","pred":"member_of","predCn":"任职","ev":"S1:L101"},{"source":"hermann-muthesius","target":"scandinavian-modern","pred":"influenced","predCn":"影响","ev":"S1:L13"}],"legend":[{"type":"person","cn":"人物","color":"#4E79A7"},{"type":"institution","cn":"机构","color":"#F28E2B"},{"type":"culture","cn":"文化","color":"#B07AA1"},{"type":"concept","cn":"观念","color":"#59A14F"},{"type":"term","cn":"术语","color":"#EDC948"},{"type":"work","cn":"作品","color":"#76B7B2"},{"type":"building","cn":"建筑","color":"#E15759"},{"type":"event","cn":"事件","color":"#FF9DA7"},{"type":"publication","cn":"出版物","color":"#9C755F"},{"type":"place","cn":"地点","color":"#BAB0AC"}],"counts":{"kus":87,"rels":71}};
+const { nodes, edges, legend } = DATA;
+const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+const adj = {};
+nodes.forEach(n => adj[n.id] = []);
+edges.forEach(e => { adj[e.source].push(e); adj[e.target].push(e); });
+
+// 图例
+const legendEl = document.getElementById('legend');
+legend.forEach(l => {
+  const s = document.createElement('span'); s.className = 'lg';
+  s.innerHTML = '<span class="dot" style="background:' + l.color + '"></span>' + l.cn;
+  legendEl.appendChild(s);
+});
+
+// canvas
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+let W, H, dpr = window.devicePixelRatio || 1;
+function resize() { W = window.innerWidth; H = window.innerHeight - 52; canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+resize(); window.addEventListener('resize', resize);
+
+// 视图变换
+let scale = 1, tx = 0, ty = 0;
+
+// 布局状态
+const pos = {};
+const vel = {};
+nodes.forEach(n => {
+  pos[n.id] = { x: (Math.random() - 0.5) * 600, y: (Math.random() - 0.5) * 600 };
+  vel[n.id] = { x: 0, y: 0 };
+});
+
+const REST = 90, REP = 2600, SPRING = 0.012, GRAV = 0.008, DAMP = 0.86;
+
+function step() {
+  const N = nodes.length;
+  for (let i = 0; i < N; i++) {
+    for (let j = i + 1; j < N; j++) {
+      const a = nodes[i], b = nodes[j], pa = pos[a.id], pb = pos[b.id];
+      let dx = pa.x - pb.x, dy = pa.y - pb.y;
+      let d2 = dx * dx + dy * dy + 0.1, d = Math.sqrt(d2);
+      if (d < 1) { dx = (Math.random() - .5); dy = (Math.random() - .5); d = 1; d2 = 1; }
+      const f = REP / d2;
+      const fx = dx / d * f, fy = dy / d * f;
+      vel[a.id].x += fx; vel[a.id].y += fy;
+      vel[b.id].x -= fx; vel[b.id].y -= fy;
+    }
+  }
+  edges.forEach(e => {
+    const a = pos[e.source], b = pos[e.target];
+    let dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+    const f = (d - REST) * SPRING;
+    const fx = dx / d * f, fy = dy / d * f;
+    vel[e.source].x += fx; vel[e.source].y += fy;
+    vel[e.target].x -= fx; vel[e.target].y -= fy;
+  });
+  nodes.forEach(n => {
+    const p = pos[n.id], v = vel[n.id];
+    p.x += v.x; p.y += v.y;
+    p.x -= p.x * GRAV; p.y -= p.y * GRAV;
+    v.x *= DAMP; v.y *= DAMP;
+  });
+}
+
+// 视图坐标
+function toScreen(p) { return { x: p.x * scale + tx, y: p.y * scale + ty }; }
+function toWorld(sx, sy) { return { x: (sx - tx) / scale, y: (sy - ty) / scale }; }
+
+let hover = null, selected = null, showLabels = false;
+
+function nodeHit(px, py) {
+  for (let i = nodes.length - 1; i >= 0; i--) {
+    const n = nodes[i], s = toScreen(pos[n.id]);
+    const r = 16 * scale + 4;
+    if ((px - s.x) ** 2 + (py - s.y) ** 2 < r * r) return n;
+  }
+  return null;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#f7f7f5'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(tx, ty); ctx.scale(scale, scale);
+
+  const dim = hover ? new Set([hover.id, ...adj[hover.id].map(e => e.source === hover.id ? e.target : e.source)]) : null;
+  const dimEdges = hover ? new Set(adj[hover.id].map(e => e.source + '|' + e.target)) : null;
+
+  // edges
+  edges.forEach(e => {
+    const a = pos[e.source], b = pos[e.target];
+    let alpha = 1, w = 1;
+    if (dim) { alpha = dimEdges.has(e.source + '|' + e.target) ? 1 : 0.08; w = dimEdges.has(e.source + '|' + e.target) ? 2 : 1; }
+    ctx.strokeStyle = 'rgba(120,120,120,' + (0.45 * alpha) + ')';
+    ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    // 箭头
+    const ang = Math.atan2(b.y - a.y, b.x - a.x);
+    const hx = b.x - Math.cos(ang) * 18, hy = b.y - Math.sin(ang) * 18;
+    const as = 6;
+    ctx.fillStyle = 'rgba(120,120,120,' + (0.6 * alpha) + ')';
+    ctx.beginPath();
+    ctx.moveTo(hx + Math.cos(ang) * as, hy + Math.sin(ang) * as);
+    ctx.lineTo(hx + Math.cos(ang + 2.5) * as, hy + Math.sin(ang + 2.5) * as);
+    ctx.lineTo(hx + Math.cos(ang - 2.5) * as, hy + Math.sin(ang - 2.5) * as);
+    ctx.closePath(); ctx.fill();
+    if (showLabels) {
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      ctx.fillStyle = 'rgba(60,60,60,' + (0.75 * alpha) + ')';
+      ctx.font = '10px "Microsoft YaHei"';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillText(e.predCn, mx, my - 2);
+    }
+  });
+
+  // nodes
+  nodes.forEach(n => {
+    const p = pos[n.id];
+    let alpha = 1;
+    if (dim) alpha = dim.has(n.id) ? 1 : 0.15;
+    const isSel = selected && selected.id === n.id;
+    const r = (isSel ? 18 : 14);
+    ctx.globalAlpha = alpha;
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = n.color; ctx.fill();
+    if (isSel) { ctx.strokeStyle = '#222'; ctx.lineWidth = 2.5; ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.globalAlpha = Math.max(alpha, isSel ? 1 : 0.9);
+    ctx.fillStyle = '#1f1f1f';
+    ctx.font = (isSel ? 'bold 12px' : '12px') + ' "Microsoft YaHei"';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    const lbl = n.label.length > 8 ? n.label.slice(0, 8) + '…' : n.label;
+    ctx.fillText(lbl, p.x, p.y + r + 3);
+    ctx.globalAlpha = 1;
+  });
+
+  ctx.restore();
+}
+
+let raf;
+function loop() {
+  for (let k = 0; k < 3; k++) step();
+  draw();
+  raf = requestAnimationFrame(loop);
+}
+loop();
+
+// 交互
+let dragging = null, panning = false, panStart = null;
+canvas.addEventListener('mousedown', e => {
+  const n = nodeHit(e.offsetX, e.offsetY);
+  if (n) { dragging = n.id; }
+  else { panning = true; panStart = { x: e.offsetX - tx, y: e.offsetY - ty }; }
+});
+window.addEventListener('mousemove', e => {
+  const x = e.clientX, y = e.clientY - 52;
+  if (dragging) {
+    const w = toWorld(e.clientX, e.clientY - 52);
+    pos[dragging].x = w.x; pos[dragging].y = w.y;
+    vel[dragging].x = 0; vel[dragging].y = 0;
+  } else if (panning && panStart) {
+    tx = e.clientX - panStart.x; ty = (e.clientY - 52) - panStart.y;
+  } else {
+    hover = nodeHit(x, y);
+    canvas.style.cursor = hover ? 'pointer' : 'grab';
+  }
+});
+window.addEventListener('mouseup', () => { dragging = null; panning = false; });
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+  const mx = e.clientX, my = e.clientY - 52;
+  tx = mx - (mx - tx) * f; ty = my - (my - ty) * f;
+  scale *= f; scale = Math.max(0.15, Math.min(6, scale));
+}, { passive: false });
+
+canvas.addEventListener('click', e => {
+  const n = nodeHit(e.offsetX, e.offsetY);
+  if (n) { showPanel(n); selected = n; } else { closePanel(); selected = null; }
+});
+
+// 面板
+function showPanel(n) {
+  const p = document.getElementById('panel');
+  document.getElementById('p-type').textContent = '类型：' + (n.typeCn || n.type);
+  document.getElementById('p-title').textContent = n.title;
+  document.getElementById('p-en').textContent = n.name_en || '';
+  const badge = document.getElementById('p-badge');
+  badge.textContent = n.typeCn || n.type; badge.style.background = n.color;
+  document.getElementById('p-desc').textContent = n.desc || '（无描述）';
+  const rel = document.getElementById('p-rel');
+  const outE = edges.filter(e => e.source === n.id);
+  const inE = edges.filter(e => e.target === n.id);
+  let html = '';
+  if (outE.length) { html += '<h3>出向关系</h3>'; outE.forEach(e => html += '<div><b>' + e.predCn + '</b> → ' + byId[e.target].label + ' <span style="color:#999">' + e.ev + '</span></div>'); }
+  if (inE.length) { html += '<h3>入向关系</h3>'; inE.forEach(e => html += '<div>' + byId[e.source].label + ' <b>' + e.predCn + '</b> → 本卡 <span style="color:#999">' + e.ev + '</span></div>'); }
+  if (!outE.length && !inE.length) html = '<div style="color:#999">无关联关系（孤立知识元）</div>';
+  rel.innerHTML = html;
+  p.style.display = 'block';
+}
+function closePanel() { document.getElementById('panel').style.display = 'none'; }
+document.getElementById('close').onclick = () => { closePanel(); selected = null; };
+
+// 搜索
+const search = document.getElementById('search');
+search.addEventListener('input', () => {
+  const q = search.value.trim();
+  if (!q) { selected = null; hover = null; return; }
+  const hit = nodes.find(n => n.label.includes(q) || n.title.includes(q) || (n.name_en || '').toLowerCase().includes(q.toLowerCase()));
+  if (hit) {
+    selected = hit; hover = null;
+    // 居中该节点
+    const p = pos[hit.id];
+    tx = W / 2 - p.x * scale; ty = (H / 2) - p.y * scale;
+    showPanel(hit);
+  }
+});
+
+// 按钮
+document.getElementById('btnLabels').onclick = function() { showLabels = !showLabels; this.classList.toggle('on', showLabels); };
+function fitView() {
+  let minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+  nodes.forEach(n=>{const p=pos[n.id];minx=Math.min(minx,p.x);maxx=Math.max(maxx,p.x);miny=Math.min(miny,p.y);maxy=Math.max(maxy,p.y);});
+  const bw=Math.max(1,maxx-minx), bh=Math.max(1,maxy-miny);
+  const s=Math.min((W-120)/bw,(H-120)/bh);
+  scale=Math.max(0.2,Math.min(2,s));
+  tx=(W-bw*scale)/2-minx*scale;
+  ty=(H-bh*scale)/2-miny*scale;
+}
+document.getElementById('btnReset').onclick = function() { nodes.forEach(n => { pos[n.id] = { x: (Math.random() - .5) * 600, y: (Math.random() - .5) * 600 }; vel[n.id]={x:0,y:0}; }); setTimeout(fitView, 1200); };
+
+// 初始居中，稍后自动适配视口
+tx = W / 2; ty = H / 2;
+setTimeout(fitView, 1200);
+</script>
+</body>
+</html>

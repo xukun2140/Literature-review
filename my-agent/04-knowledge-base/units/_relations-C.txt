@@ -1,7 +1,7 @@
-rodchenko | taught_at | vkhutemas | S1:L146
-tatlin | creator_of | third-international-monument | S1:L116
-malevich | proposed | suprematism | S1:L83
+alexander-rodchenko | taught_at | vkhutemas | S1:L146
+vladimir-tatlin | creator_of | third-international-monument | S1:L116
+kazimir-malevich | proposed | suprematism | S1:L83
 vkhutemas | parallel_to | bauhaus | S1:L327
-malevich | creator_of | black-square | S1:L83
-tatlin | taught_at | vkhutemas | S1:L160
+kazimir-malevich | creator_of | black-square | S1:L83
+vladimir-tatlin | taught_at | vkhutemas | S1:L160
 vkhutemas | located_in | moscow | S1:L138
